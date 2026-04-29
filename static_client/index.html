@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VNTC 2.0 Control Panel</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <div class="ambient ambient-left"></div>
+      <div class="ambient ambient-right"></div>
+
+      <aside class="sidebar">
+        <div class="brand-card reveal">
+          <p class="eyebrow">VNT Client</p>
+          <h1>VNTC 2.0 控制台</h1>
+          <p class="brand-copy">
+            面向客户的优雅客户端控制台，用于连接 VNTS 服务、维护设备参数并查看实时状态。
+          </p>
+          <div class="service-mini">
+            <span class="dot" id="navStatusDot"></span>
+            <span id="navStatusText">等待连接</span>
+          </div>
+        </div>
+
+        <nav class="nav-card reveal">
+          <button class="nav-link" data-scroll-target="overview">总览</button>
+          <button class="nav-link" data-scroll-target="configSection">连接配置</button>
+          <button class="nav-link" data-scroll-target="advancedSection">高级 TOML</button>
+          <button class="nav-link" data-scroll-target="logsSection">实时日志</button>
+          <button class="nav-link" data-scroll-target="settingsSection">设置</button>
+        </nav>
+
+        <section class="info-card reveal">
+          <p class="card-label">当前服务</p>
+          <strong id="serviceNameMini">vntc2.service</strong>
+          <p class="muted" id="configPathMini">/root/vntc2.0/config.toml</p>
+        </section>
+
+        <section class="info-card reveal">
+          <p class="card-label">会话</p>
+          <div class="session-row">
+            <span id="sessionUser">未登录</span>
+            <button class="ghost-button" id="logoutButton" type="button">退出</button>
+          </div>
+        </section>
+
+        <section class="info-card reveal">
+          <p class="card-label">主题</p>
+          <div class="theme-row">
+            <span class="theme-meta" id="themeModeText">深灰磨砂</span>
+            <button class="ghost-button" id="themeToggleButton" type="button">切换到浅色</button>
+          </div>
+        </section>
+      </aside>
+
+      <main class="main-shell" id="appShell">
+        <section class="hero reveal" id="overview">
+          <div class="hero-panels">
+            <article class="glass-panel primary-panel reveal">
+              <div class="panel-topline">
+                <span class="card-label">客户端状态</span>
+                <button class="ghost-button" id="refreshOverviewButton" type="button">刷新</button>
+              </div>
+              <div class="status-block">
+                <span class="status-badge pending" id="serviceBadge">Checking</span>
+                <h3 id="serviceHeadline">正在获取客户端状态</h3>
+                <p id="serviceSubline" class="muted">请稍候，面板正在同步 systemd 与控制端口信息。</p>
+              </div>
+              <div class="metric-grid">
+                <div class="metric-card">
+                  <span class="metric-label">虚拟 IP</span>
+                  <strong id="metricVirtualIp">-</strong>
+                </div>
+                <div class="metric-card">
+                  <span class="metric-label">连接状态</span>
+                  <strong id="metricConnectionStatus">-</strong>
+                </div>
+                <div class="metric-card">
+                  <span class="metric-label">在线节点</span>
+                  <strong id="metricPeerCount">-</strong>
+                </div>
+                <div class="metric-card">
+                  <span class="metric-label">运行时长</span>
+                  <strong id="metricElapsed">-</strong>
+                </div>
+              </div>
+              <div class="action-row">
+                <button class="accent-button" data-service-action="start" type="button">启动</button>
+                <button class="secondary-button" data-service-action="restart" type="button">重启</button>
+                <button class="danger-button" data-service-action="stop" type="button">停止</button>
+              </div>
+            </article>
+
+            <article class="glass-panel summary-panel reveal">
+              <div class="panel-topline">
+                <span class="card-label">连接摘要</span>
+              </div>
+              <ul class="summary-list">
+                <li>
+                  <span>配置文件</span>
+                  <strong id="summaryConfigPath">/root/vntc2.0/config.toml</strong>
+                </li>
+                <li>
+                  <span>systemd 单元</span>
+                  <strong id="summaryServiceName">vntc2.service</strong>
+                </li>
+                <li>
+                  <span>控制端口</span>
+                  <strong id="summaryCtrlPort">21233</strong>
+                </li>
+                <li>
+                  <span>上游服务器</span>
+                  <strong id="summaryServerList">quic://127.0.0.1:2222</strong>
+                </li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <section class="section-grid" id="configSection">
+          <article class="content-panel wide reveal">
+            <div class="section-header">
+              <div>
+                <p class="eyebrow">Structured Config</p>
+                <h3>客户端连接参数</h3>
+              </div>
+              <div class="section-actions">
+                <button class="ghost-button" id="reloadConfigButton" type="button">重载配置</button>
+                <button class="accent-button" id="saveStructuredButton" type="button">保存</button>
+                <button class="secondary-button" id="saveStructuredRestartButton" type="button">
+                  保存并重启
+                </button>
+              </div>
+            </div>
+
+            <form id="structuredForm" class="form-grid">
+              <div class="field-card span-2">
+                <label for="serverList">服务器地址</label>
+                <textarea
+                  id="serverList"
+                  rows="4"
+                  placeholder="每行一个地址，例如 quic://127.0.0.1:2222"
+                ></textarea>
+              </div>
+              <div class="field-card">
+                <label for="networkCode">网络编号</label>
+                <input id="networkCode" placeholder="game" />
+              </div>
+              <div class="field-card">
+                <label for="password">客户端密码</label>
+                <input id="password" placeholder="可选，用于客户端间加密" />
+              </div>
+
+              <div class="field-card">
+                <label for="certMode">证书校验</label>
+                <input id="certMode" placeholder="skip / standard / finger:指纹" />
+              </div>
+              <div class="field-card">
+                <label for="customIp">自定义虚拟 IP</label>
+                <input id="customIp" placeholder="10.26.0.8" />
+              </div>
+              <div class="field-card">
+                <label for="deviceName">设备名称</label>
+                <input id="deviceName" placeholder="my-client-device" />
+              </div>
+              <div class="field-card">
+                <label for="deviceId">设备 ID</label>
+                <input id="deviceId" placeholder="stable-device-id" />
+              </div>
+
+              <div class="field-card">
+                <label for="tunName">虚拟网卡名</label>
+                <input id="tunName" placeholder="vnt-tun" />
+              </div>
+              <div class="field-card">
+                <label for="ctrlPort">控制端口</label>
+                <input id="ctrlPort" type="number" min="0" max="65535" />
+              </div>
+              <div class="field-card">
+                <label for="mtu">MTU</label>
+                <input id="mtu" type="number" min="1" />
+              </div>
+              <div class="field-card checkbox-card">
+                <label class="checkbox-row">
+                  <input id="rtx" type="checkbox" />
+                  <span>启用 QUIC 优化传输</span>
+                </label>
+              </div>
+
+              <div class="field-card checkbox-card">
+                <label class="checkbox-row">
+                  <input id="compress" type="checkbox" />
+                  <span>启用 LZ4 压缩</span>
+                </label>
+              </div>
+              <div class="field-card checkbox-card">
+                <label class="checkbox-row">
+                  <input id="fec" type="checkbox" />
+                  <span>启用 FEC 前向纠错</span>
+                </label>
+              </div>
+              <div class="field-card checkbox-card">
+                <label class="checkbox-row">
+                  <input id="noPunch" type="checkbox" />
+                  <span>关闭 P2P 打洞</span>
+                </label>
+              </div>
+              <div class="field-card checkbox-card">
+                <label class="checkbox-row">
+                  <input id="noNat" type="checkbox" />
+                  <span>关闭内置 NAT</span>
+                </label>
+              </div>
+
+              <div class="field-card checkbox-card">
+                <label class="checkbox-row">
+                  <input id="noTun" type="checkbox" />
+                  <span>禁用 TUN</span>
+                </label>
+              </div>
+              <div class="field-card checkbox-card">
+                <label class="checkbox-row">
+                  <input id="allowMapping" type="checkbox" />
+                  <span>允许作为映射出口</span>
+                </label>
+              </div>
+
+              <div class="field-card span-2">
+                <label for="inputList">入栈网段</label>
+                <textarea id="inputList" rows="4" placeholder="每行一个，例如 192.168.1.0/24,10.26.0.3"></textarea>
+              </div>
+              <div class="field-card span-2">
+                <label for="outputList">出栈网段</label>
+                <textarea id="outputList" rows="4" placeholder="每行一个，例如 0.0.0.0/0"></textarea>
+              </div>
+              <div class="field-card span-2">
+                <label for="udpStunList">UDP STUN</label>
+                <textarea id="udpStunList" rows="4" placeholder="每行一个 STUN 地址"></textarea>
+              </div>
+              <div class="field-card span-2">
+                <label for="tcpStunList">TCP STUN</label>
+                <textarea id="tcpStunList" rows="4" placeholder="每行一个 STUN 地址"></textarea>
+              </div>
+              <div class="field-card span-4">
+                <label for="portMappingList">端口映射</label>
+                <textarea
+                  id="portMappingList"
+                  rows="5"
+                  placeholder="每行一个规则，例如 tcp://0.0.0.0:81-10.0.0.2-10.0.0.2:80"
+                ></textarea>
+              </div>
+            </form>
+          </article>
+
+          <article class="content-panel reveal">
+            <div class="section-header compact">
+              <div>
+                <p class="eyebrow">Runtime</p>
+                <h3>连接运行态</h3>
+              </div>
+              <button class="ghost-button" id="refreshRuntimeButton" type="button">刷新</button>
+            </div>
+            <dl class="meta-list">
+              <div>
+                <dt>虚拟 IP</dt>
+                <dd id="runtimeVirtualIp">-</dd>
+              </div>
+              <div>
+                <dt>连接状态</dt>
+                <dd id="runtimeConnectionStatus">-</dd>
+              </div>
+              <div>
+                <dt>NAT 类型</dt>
+                <dd id="runtimeNatType">-</dd>
+              </div>
+              <div>
+                <dt>中继服务</dt>
+                <dd id="runtimeRelayServer">-</dd>
+              </div>
+              <div>
+                <dt>公网地址</dt>
+                <dd id="runtimePublicIps">-</dd>
+              </div>
+              <div>
+                <dt>本地地址</dt>
+                <dd id="runtimeLocalIp">-</dd>
+              </div>
+              <div>
+                <dt>控制端口</dt>
+                <dd id="runtimeCtrlPort">-</dd>
+              </div>
+              <div>
+                <dt>配置更新时间</dt>
+                <dd id="metaConfigUpdatedAt">-</dd>
+              </div>
+              <div>
+                <dt>systemd Active</dt>
+                <dd id="metaActiveState">-</dd>
+              </div>
+              <div>
+                <dt>Sub State</dt>
+                <dd id="metaSubState">-</dd>
+              </div>
+              <div>
+                <dt>Load State</dt>
+                <dd id="metaLoadState">-</dd>
+              </div>
+              <div>
+                <dt>启动时间</dt>
+                <dd id="metaActiveSince">-</dd>
+              </div>
+              <div>
+                <dt>进程命令</dt>
+                <dd id="metaCommand">-</dd>
+              </div>
+            </dl>
+          </article>
+        </section>
+
+        <section class="section-grid">
+          <article class="content-panel reveal">
+            <div class="section-header compact">
+              <div>
+                <p class="eyebrow">Peers</p>
+                <h3>客户端列表</h3>
+              </div>
+            </div>
+            <pre id="clientsConsole" class="log-console compact-log"></pre>
+          </article>
+          <article class="content-panel reveal">
+            <div class="section-header compact">
+              <div>
+                <p class="eyebrow">Routes</p>
+                <h3>路由信息</h3>
+              </div>
+            </div>
+            <pre id="routeConsole" class="log-console compact-log"></pre>
+          </article>
+        </section>
+
+        <section class="section-grid" id="advancedSection">
+          <article class="content-panel wide reveal">
+            <div class="section-header">
+              <div>
+                <p class="eyebrow">Advanced Editor</p>
+                <h3>原始 TOML 编辑器</h3>
+              </div>
+              <div class="section-actions">
+                <button class="ghost-button" id="resetRawButton" type="button">恢复当前版本</button>
+                <button class="accent-button" id="saveRawButton" type="button">保存 TOML</button>
+                <button class="secondary-button" id="saveRawRestartButton" type="button">
+                  保存并重启
+                </button>
+              </div>
+            </div>
+            <textarea id="rawEditor" class="code-editor" spellcheck="false"></textarea>
+            <p class="hint">
+              客户端使用 TOML 配置；如果你需要手工添加高级参数，可以直接在这里保存。
+            </p>
+          </article>
+        </section>
+
+        <section class="section-grid" id="logsSection">
+          <article class="content-panel wide reveal">
+            <div class="section-header">
+              <div>
+                <p class="eyebrow">Live Journal</p>
+                <h3>实时日志监控</h3>
+              </div>
+              <div class="section-actions">
+                <button class="ghost-button" id="refreshLogsButton" type="button">刷新快照</button>
+                <div class="stream-pill" id="streamState">流连接中</div>
+              </div>
+            </div>
+            <pre id="logConsole" class="log-console"></pre>
+          </article>
+        </section>
+
+        <section class="section-grid" id="settingsSection">
+          <article class="content-panel wide reveal">
+            <div class="section-header">
+              <div>
+                <p class="eyebrow">Settings</p>
+                <h3>登录设置</h3>
+              </div>
+              <div class="section-actions">
+                <button class="accent-button" id="saveAccountButton" type="button">保存账号密码</button>
+              </div>
+            </div>
+            <form class="form-grid">
+              <div class="field-card">
+                <label for="accountUsername">登录账号</label>
+                <input id="accountUsername" placeholder="luojiang" />
+              </div>
+              <div class="field-card">
+                <label for="accountPassword">新密码</label>
+                <input id="accountPassword" type="password" placeholder="输入新密码" />
+              </div>
+              <div class="field-card">
+                <label for="accountPasswordConfirm">确认新密码</label>
+                <input id="accountPasswordConfirm" type="password" placeholder="再次输入新密码" />
+              </div>
+              <div class="field-card">
+                <label>当前生效账号</label>
+                <div class="field-value" id="accountCurrentUsername">-</div>
+              </div>
+              <div class="field-card span-2">
+                <label>账号文件</label>
+                <div class="field-value" id="accountFilePath">-</div>
+              </div>
+              <div class="field-card span-2">
+                <label>最近更新时间</label>
+                <div class="field-value" id="accountUpdatedAt">-</div>
+              </div>
+            </form>
+            <p class="hint">保存后立即生效，不需要重启面板服务。</p>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <div class="login-overlay" id="loginOverlay">
+      <form class="login-card" id="loginForm">
+        <p class="eyebrow">Protected Access</p>
+        <h2>登录 VNTC 控制面板</h2>
+        <p class="muted">这个界面用于控制客户端连接、参数与日志，请先完成认证。</p>
+        <label>
+          <span>用户名</span>
+          <input id="loginUsername" autocomplete="username" placeholder="admin" required />
+        </label>
+        <label>
+          <span>密码</span>
+          <input
+            id="loginPassword"
+            type="password"
+            autocomplete="current-password"
+            placeholder="请输入密码"
+            required
+          />
+        </label>
+        <button class="accent-button block" type="submit">进入控制台</button>
+        <p class="error-text" id="loginError"></p>
+      </form>
+    </div>
+
+    <div class="toast-stack" id="toastStack"></div>
+    <script src="/app.js"></script>
+  </body>
+</html>

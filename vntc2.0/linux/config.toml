@@ -1,0 +1,15 @@
+network_code = "game"
+server = ["quic://127.0.0.1:2222"]
+device_name = "vntc2-demo"
+device_id = "server-vntc2-demo"
+tun_name = "vntc2"
+ctrl_port = 21233
+mtu = 1400
+rtx = false
+compress = false
+fec = false
+no_punch = false
+no_nat = false
+no_tun = false
+allow_mapping = false
+cert_mode = "skip"

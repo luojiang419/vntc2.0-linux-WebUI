@@ -1,0 +1,25 @@
+[Unit]
+Description=VNTC 2.0 Control Panel
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/vnt-panel
+Environment=VNTC_PANEL_HOST=0.0.0.0
+Environment=VNTC_PANEL_PORT=2224
+Environment=VNTC_PANEL_USERNAME=luojiang
+Environment=VNTC_PANEL_PASSWORD=luojiang
+Environment=VNTC_PANEL_SECRET=replace-with-a-long-random-string
+Environment=VNTC_PANEL_AUTH_FILE=/opt/vnt-panel/data/vntc-auth.json
+Environment=VNTC_SERVICE_NAME=vntc2.service
+Environment=VNTC_CONFIG_PATH=/root/vntc2.0/config.toml
+Environment=VNTC_CONFIG_BACKUP_DIR=/root/vntc2.0/.backups
+Environment=VNTC_CTRL_BINARY=/root/vntc2.0/vnt2_ctrl
+ExecStart=/usr/bin/python3 /opt/vnt-panel/client_server.py
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
