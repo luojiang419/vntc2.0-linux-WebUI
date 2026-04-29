@@ -1,5 +1,7 @@
 # VNTC 2.0 Linux WebUI VNT2.0虚拟组网linux端web ui版
 
+![VNTC 2.0 控制台主页](assets/screenshots/vntc2.0-home.png)
+
 一个面向 Linux 客户端节点的 `VNTC 2.0` 管理项目，包含：
 
 - 可直接部署的 `vnt2_cli / vnt2_ctrl / vnt2_web` Linux 包
@@ -12,6 +14,15 @@
 - 你希望把一台 Linux 机器接入已有的 `VNTS 2.0` 网络
 - 你想通过 Web 页面维护客户端连接参数
 - 你需要查看虚拟 IP、连接状态、路由和对端信息
+
+## 界面预览
+
+仓库首页这张图就是当前 `VNTC 2.0` 控制台主页。用户可以直接看到：
+
+- 客户端连接状态
+- 连接参数编辑入口
+- 运行态与虚拟 IP 信息
+- 日志、设置与主题切换能力
 
 ## 功能概览
 
