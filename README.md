@@ -1,4 +1,4 @@
-# VNTC 2.0 Linux WebUI
+# VNTC 2.0 Linux WebUI VNT2.0虚拟组网linux端web ui版
 
 一个面向 Linux 客户端节点的 `VNTC 2.0` 管理项目，包含：
 
