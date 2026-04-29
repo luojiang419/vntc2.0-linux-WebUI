@@ -1,6 +1,8 @@
 # VNTC 2.0 Linux 快速部署
 
-这个目录包含当前正在使用的 `vnt2_cli` Linux 端部署文件：
+这个目录是可直接复用的 `VNTC 2.0` Linux 部署包。
+
+包含文件：
 
 - `vnt2_cli`
 - `vnt2_ctrl`
@@ -9,46 +11,74 @@
 - `vntc2.service`
 - `install.sh`
 
-## 快速部署
+## 适用环境
 
-1. 将整个 `linux` 目录上传到目标服务器
-2. 按需修改 `config.toml`
-3. 使用 root 执行：
+- Linux 服务器或 Linux 客户端节点
+- 需要 `root` 权限
+- 建议系统已启用 `systemd`
+
+## 默认部署路径
+
+```bash
+/root/vntc2.0
+```
+
+## 一键部署
 
 ```bash
 chmod +x ./install.sh ./vnt2_cli ./vnt2_ctrl ./vnt2_web
 ./install.sh
 ```
 
-默认会部署到：
-
-```bash
-/root/vntc2.0
-```
-
-如果你想改部署路径：
+如果你想部署到其他目录：
 
 ```bash
 ./install.sh /your/custom/path
 ```
 
-## 需要重点修改的配置
+## 部署前建议先改的配置
+
+编辑：
+
+```bash
+config.toml
+```
+
+重点字段：
 
 - `network_code`
-  客户端加入的虚拟网络编号
 - `server`
-  当前示例使用 `quic://127.0.0.1:2222`
-  如果客户端不和服务端在同一台机器上，请改成服务端的实际地址
-- `device_name` / `device_id`
-  建议每台客户端都配置成唯一值
+- `device_name`
+- `device_id`
 - `ctrl_port`
-  控制端口，默认 `21233`
+- `cert_mode`
 
-## 常用检查命令
+## 部署后验证
 
 ```bash
 systemctl status vntc2.service
-systemctl restart vntc2.service
-journalctl -u vntc2.service -f
+ss -lntp | grep 21233
 /root/vntc2.0/vnt2_ctrl -p 21233 info
+journalctl -u vntc2.service -n 50 --no-pager
+```
+
+## 如果你还要部署 Web UI
+
+这个目录只负责 `VNTC` 核心服务。
+
+如果你还想部署客户端控制面板，请回到仓库根目录，使用：
+
+- `client_server.py`
+- `deploy/vntc-panel.service.example`
+
+## 升级方式
+
+后续升级时，通常只需要：
+
+1. 替换 `vnt2_cli / vnt2_ctrl / vnt2_web`
+2. 按需更新 `config.toml`
+3. 重启服务
+
+```bash
+systemctl restart vntc2.service
 ```
