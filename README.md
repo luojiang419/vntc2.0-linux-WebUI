@@ -24,6 +24,22 @@
 - 运行态与虚拟 IP 信息
 - 日志、设置与主题切换能力
 
+## 更多页面截图
+
+下面这些截图展示了 `VNTC 2.0` 控制台的更多页面与交互细节：
+
+![2026-04-29_12-26-47](assets/screenshots/gallery/2026-04-29_12-26-47.png)
+![2026-04-29_12-26-49](assets/screenshots/gallery/2026-04-29_12-26-49.png)
+![2026-04-29_12-26-53](assets/screenshots/gallery/2026-04-29_12-26-53.png)
+![2026-04-29_12-26-59](assets/screenshots/gallery/2026-04-29_12-26-59.png)
+![2026-04-29_12-27-04](assets/screenshots/gallery/2026-04-29_12-27-04.png)
+![2026-04-29_12-27-11](assets/screenshots/gallery/2026-04-29_12-27-11.png)
+![2026-04-29_12-27-16](assets/screenshots/gallery/2026-04-29_12-27-16.png)
+![2026-04-29_12-27-21](assets/screenshots/gallery/2026-04-29_12-27-21.png)
+![2026-04-29_12-27-26](assets/screenshots/gallery/2026-04-29_12-27-26.png)
+![2026-04-29_12-27-30](assets/screenshots/gallery/2026-04-29_12-27-30.png)
+![2026-04-29_12-27-35](assets/screenshots/gallery/2026-04-29_12-27-35.png)
+
 ## 功能概览
 
 - 启动、停止、重启 `vntc2.service`
